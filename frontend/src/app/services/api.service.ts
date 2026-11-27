@@ -99,7 +99,7 @@ export interface PageResponse<T> {
   providedIn: 'root'
 })
 export class ApiService {
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = window.location.port === '4200' ? 'http://localhost:3000/api' : '/api';
 
   constructor(private http: HttpClient) { }
 

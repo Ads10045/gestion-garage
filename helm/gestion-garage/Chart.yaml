@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gestion-garage
+description: Application complète Gestion Garage (Frontend Angular + Backend Node.js)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

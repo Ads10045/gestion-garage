@@ -1,0 +1,48 @@
+backend:
+  replicaCount: 1
+  image:
+    repository: gestion-garage-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: NodePort
+    port: 3000
+    nodePort: 30300
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: gestion-garage-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30080
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
+config:
+  port: "3000"
+  dbHost: "host.docker.internal"
+  dbPort: "5432"
+  dbName: "visite_technique"
+  dbUser: "postgres"
+
+secrets:
+  dbPass: "postgres"
+  jwtSecret: "gestion-garage-jwt-secret-local"
+
+hostAliasIp: "192.168.5.2"

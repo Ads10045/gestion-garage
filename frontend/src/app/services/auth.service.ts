@@ -33,7 +33,8 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<boolean> {
-    return this.http.post<any>('http://localhost:3000/api/auth/login', { email, password })
+    const apiBase = window.location.port === '4200' ? 'http://localhost:3000/api' : '/api';
+    return this.http.post<any>(`${apiBase}/auth/login`, { email, password })
       .pipe(
         map(response => {
           if (response && response.access_token) {
